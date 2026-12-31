@@ -84,7 +84,7 @@ def train(model, m_model, optim, train_loader, loss_fn, tracker, writer, tb_coun
         mod_logits[mask] = mod_logits[mask] / (ce_logits + score_q + score_v)[mask]
         mod_logits[~mask] = 0
 
-        hidden, pred, batch_d = m_model(hidden_, ce_logits, mod_logits, mg, epoch, a, args)
+        hidden, pred, batch_d = m_model(hidden_, mod_logits, mg, epoch, a, args)
         
         dict_args = {'margin': mg, 'hidden': hidden, 'warm': epoch >= args.w, 'per': f1, 'diff': batch_d}
                 
@@ -132,7 +132,7 @@ def evaluate(model, m_model, dataloader, args, epoch=0, write=False):
         a = a.cuda()
         gt = torch.argmax(a, 1)
         hidden_, ce_logits, q_logits, v_logits, q_repr, v_repr = model(v, q)
-        hidden, pred, batch_diff_res = m_model(hidden_, ce_logits, ce_logits, mg, epoch, a, None)
+        hidden, pred, batch_diff_res = m_model(hidden_, ce_logits, mg, epoch, a, None)
 
         # if write:
         #     results = saved_for_eval(dataloader, results, q_id, pred)
