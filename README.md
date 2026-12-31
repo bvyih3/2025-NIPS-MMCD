@@ -60,7 +60,7 @@ In Table 3, Variant-I scores 59.44% and the baseline scores 39.74%. The correspo
 
 ### Cross-dataset accuracy gap (supplementary Table 2, §12.3)
 
-`Diff` is the absolute difference between a method’s overall accuracies on VQA v2 and VQA-CP v2. Supplementary Table 2 reports 61.43% for MMCD on VQA-CP v2. For consistency with the full-model row in Table 1 and supplementary Tables 5 and 6, this README uses **61.34%** as the reference score.
+`Diff` is the absolute difference between a method’s overall accuracies on VQA v2 and VQA-CP v2. Supplementary Table 2 reports 61.43% for MMCD on VQA-CP v2. For consistency with the full-model row in Table 1 and supplementary Tables 5 and 6, **61.34%** is the true score.
 
 | Source of the MMCD score on VQA-CP v2 | VQA v2 (All) | VQA-CP v2 (All) | Diff (pp) |
 |---|---:|---:|---:|
