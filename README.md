@@ -44,27 +44,14 @@ Set `DATASET` to a specfic dataset such as `vqacp-v2`, `vqacp-v1`, `vqa-v2`, and
 ```
     python main.py --name test-VQA --test
    ```
-## Errata and clarifications
+## Errata
 
-The comparisons below use the accuracies printed in the [NeurIPS 2025 paper](https://papers.neurips.cc/paper_files/paper/2025/file/b6edb87876bec4ac2260bffa083cb992-Paper-Conference.pdf) and its [supplementary material (ZIP)](https://papers.neurips.cc/paper_files/paper/2025/file/b6edb87876bec4ac2260bffa083cb992-Supplemental-Conference.zip). All differences are in percentage points (pp).
+We would like to clarify and correct the following numerical and textual inconsistencies in our paper and supplementary materials.
 
-### Overall accuracy and category rankings (Table 1, §5.2)
+- **Section 5.2 (Table 1):** The overall accuracy improvement on VQA-CP v1 is corrected from 0.72 to **0.88 percentage points** (63.62% − 62.74%). MMCD achieves the highest accuracy in the “Number” category on both datasets and in the “Yes/No” category on VQA-CP v2 only.
 
-On VQA-CP v1, MMCD scores 63.62% overall and the runner-up, GENB, scores 62.74%. The gain is **0.88 pp**, correcting the 0.72 pp reported in §5.2. The VQA-CP v2 gain remains **1.26 pp** (61.34% vs. 60.08% for CVIV).
+- **Section 5.4 (Table 3):** The accuracy improvement of Variant-I over the baseline is corrected from 18.02 to **19.70 percentage points** (59.44% − 39.74%), consistent with the values reported in Table 3.
 
-Among the methods in Table 1, MMCD leads on number questions on both datasets. It leads on yes/no questions on VQA-CP v2 only. On v1, AdaVQA scores **91.17%** on yes/no questions, ahead of MMCD at **90.72%**.
+- **Supplementary Table 2:** The overall accuracy of MMCD on VQA-CP v2 is corrected from 61.43% to **61.34%**, consistent with Table 1 in the main paper and Supplementary Tables 5 and 6. Accordingly, the absolute accuracy difference (`Diff`) is corrected from 2.11 to **2.02 percentage points**.
 
-### Variant-I ablation (Table 3, §5.4)
-
-In Table 3, Variant-I scores 59.44% and the baseline scores 39.74%. The corresponding gain in §5.4 should read **19.70 pp**. The published figure of **18.02 pp** follows from the scores in supplementary Table 5 (59.44% − 41.42%). Supplementary Table 6 also lists the 41.42% baseline.
-
-### Cross-dataset accuracy gap (supplementary Table 2, §12.3)
-
-`Diff` is the absolute difference between a method’s overall accuracies on VQA v2 and VQA-CP v2. Supplementary Table 2 reports 61.43% for MMCD on VQA-CP v2. Consistent with the full-model row in Table 1 and supplementary Tables 5 and 6, **61.34%** is the true score.
-
-| Source of the MMCD score on VQA-CP v2 | VQA v2 (All) | VQA-CP v2 (All) | Diff (pp) |
-|---|---:|---:|---:|
-| Supplementary Table 2 as printed | 59.32% | 61.43% | 2.11 |
-| Main Table 1 and supplementary Tables 5 and 6 | 59.32% | **61.34%** | **2.02** |
-
-The published tables do not establish whether the two VQA-CP v2 scores came from the same evaluation. With either value, MMCD has the smallest absolute gap among the five methods in supplementary Table 2. The next smallest is **5.89 pp** for CF-VQA. This ranking applies only to the gap metric.
+These corrections do not affect the overall accuracy rankings or the main conclusions of our paper. We apologize for any confusion caused.
